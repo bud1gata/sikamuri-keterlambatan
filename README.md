@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIKAMURI — Sistem Keterlambatan Murid
 
-## Getting Started
+Sistem informasi berbasis web untuk pencatatan dan monitoring keterlambatan siswa secara real-time. Aplikasi ini dirancang untuk mempercepat proses presensi siswa yang terlambat tanpa menyebabkan antrean panjang di meja piket, sekaligus memberikan dashboard komprehensif bagi guru dan manajemen sekolah.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Aplikasi ini dibagi menjadi 2 antarmuka (interface) utama:
+
+### 1. Kiosk Mode (Sisi Siswa)
+Didesain minimalis dan cepat (*frictionless UX*) khusus untuk layar sentuh di area strategis.
+* **Input NIM Cepat:** Menggunakan numpad visual besar.
+* **Pemilihan Alasan Cepat:** Tombol cepat berdasar alasan umum (Bangun Kesiangan, Transportasi, Hujan, Ban Bocor) + opsi *custom* "Lainnya".
+* **Auto-Print Slip:** Feedback visual dan otomatis mencetak slip izin masuk kelas ke printer thermal.
+* **Auto-Reset:** Mengembalikan ke halaman awal setelah slip tercetak.
+
+### 2. Dashboard Guru/Admin (Sisi Manajemen)
+Panel manajemen dan analitik data keterlambatan.
+* **Statistik Real-time:** Overview tren keterlambatan, rata-rata durasi, dan *top offenders*.
+* **Log Keterlambatan Lengkap:** Tabel histori dengan fitur filtering berdasarkan rentang tanggal dan kelas.
+* **Manajemen Master Data Siswa:** Tabel CRUD data siswa yang mendukung import/export.
+* **Notifikasi & Flags:** *Highlight* visual untuk siswa yang telah melewati ambang batas toleransi bulanan (misal: >3 kali).
+* **Pengaturan Sistem:** Konfigurasi dinamis untuk jam toleransi masuk (misal: 07.15 WIB) dan konfigurasi koneksi printer jaringan.
+
+## Tech Stack 💻
+
+* **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+* **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+* **Language:** TypeScript
+* **Icons:** Material Symbols Outlined
+* **Fonts:** Lexend (Google Fonts)
+* **Database (Planned):** MongoDB dengan Mongoose OM
+
+## Struktur Direktori
+
+```text
+sikamuri-keterlambatan/
+├── app/
+│   ├── globals.css              # Global styling & design tokens
+│   ├── layout.tsx               # Root layout config (Font, Metadata)
+│   ├── page.tsx                 # Landing Page (Pilihan Mode)
+│   ├── kiosk/                   # 🎓 Modul Kiosk Siswa
+│   │   ├── page.tsx             # Halaman 1: Input NIM
+│   │   ├── reason/page.tsx      # Halaman 2: Pilih Alasan
+│   │   └── success/page.tsx     # Halaman 3: Cetak Slip & Countdown
+│   ├── login/                   # 🔒 Modul Autentikasi Admin
+│   │   └── page.tsx             # Halaman Login
+│   └── dashboard/               # 👨‍🏫 Modul Dashboard Guru
+│       ├── layout.tsx           # Dashboard Shell (Sidebar, TopNav)
+│       ├── page.tsx             # Overview / Statistics
+│       ├── logs/page.tsx        # Tabel Histori Keterlambatan
+│       ├── students/page.tsx    # Manajemen Data Siswa
+│       └── settings/page.tsx    # Konfigurasi Sistem
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cara Menjalankan Project (Development)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Pastikan Anda sudah menginstal [Node.js](https://nodejs.org/) (versi >= 18 disarankan).
+2. Clone atau masuk ke direktori proyek ini:
+   ```bash
+   cd sikamuri-keterlambatan
+   ```
+3. Instal semua dependensi:
+   ```bash
+   npm install
+   ```
+4. Jalankan *development server*:
+   ```bash
+   npm run dev
+   ```
+5. Buka `http://localhost:3000` di browser web Anda.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Desain UI/UX
+* **Primary Color:** `#1c74e9` (Biru Edukasi)
+* **Background:** Clean Light Gray (`#f6f7f8`)
+* **Aksesibilitas:** Kontras warna disesuaikan (*WCAG compliant*) dan ukuran teks besar untuk mode kiosk.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Status Pengembangan
+- [x] Slicing UI dan Layouting (Static Frontend)
+- [ ] Integrasi Database (MongoDB)
+- [ ] Role Based Authentication (NextAuth)
+- [ ] Pengembangan API Routes / Server Actions
+- [ ] Integrasi perangkat keras eksternal (Thermal Printer API Localhost)
